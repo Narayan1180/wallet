@@ -16,11 +16,24 @@ Including another URLconf
 """
 
 from django.urls import path
-from .views import WalletBalanceView, WalletTopUpView, WalletBonusView, WalletSpendView
+from .views import WalletBalanceView, WalletTopUpView, WalletBonusView, WalletSpendView,root_view
 
 urlpatterns = [
+    path("", root_view),  # <--- handle GET /
+
     path('wallet/<int:user_id>/<int:asset_type_id>/balance/', WalletBalanceView.as_view()),
     path('wallet/<int:user_id>/<int:asset_type_id>/topup/', WalletTopUpView.as_view()),
     path('wallet/<int:user_id>/<int:asset_type_id>/bonus/', WalletBonusView.as_view()),
     path('wallet/<int:user_id>/<int:asset_type_id>/spend/', WalletSpendView.as_view()),
 ]
+# wallet/urls.py
+from django.urls import path
+from .views import UsersAPIView, AssetsAPIView, WalletsAPIView, LedgerAPIView
+
+urlpattern = [
+    path('users/', UsersAPIView.as_view(), name='users-api'),
+    path('assets/', AssetsAPIView.as_view(), name='assets-api'),
+    path('wallets/', WalletsAPIView.as_view(), name='wallets-api'),
+    path('ledger/', LedgerAPIView.as_view(), name='ledger-api'),
+]
+urlpatterns+=urlpattern
